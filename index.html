@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>tomk. – Tomas Kühn, Softwareentwickler in Berlin</title>
+<title>Tomas Kühn – Softwareentwickler in Berlin</title>
 <meta name="description" content="Tomas Kühn, Senior Softwareentwickler bei i-net software in Berlin: Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development.">
-<meta property="og:title" content="tomk. – Tomas Kühn">
+<meta property="og:title" content="Tomas Kühn – Softwareentwickler in Berlin">
 <meta property="og:description" content="Senior Softwareentwickler in Berlin. Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tomkpunkt.de/">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232F3DFF'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#12052B">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312052B'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23E455B5'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
@@ -22,291 +23,523 @@
   src: url("fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
 }
 
-@property --r {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-
 :root {
-  --papier: #EEF0F7;
-  --tinte: #171A33;
-  --leise: #5F6585;
-  --punkt: #2F3DFF;
-  --funke: #FFC935;
-  --linie: color-mix(in srgb, var(--tinte) 16%, transparent);
-  --schrift: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --rand: clamp(1.25rem, 5vw, 4.5rem);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-thema="hell"]) {
-    --papier: #12142A;
-    --tinte: #E9ECF7;
-    --leise: #9CA2C4;
-    --punkt: #FFC935;
-    --funke: #6F7BFF;
-  }
-}
-:root[data-thema="dunkel"] {
-  --papier: #12142A;
-  --tinte: #E9ECF7;
-  --leise: #9CA2C4;
-  --punkt: #FFC935;
-  --funke: #6F7BFF;
+  --nacht: #12052B;
+  --violett: #7B2BE0;
+  --magenta: #C02FA6;
+  --pink: #E455B5;
+  --orange: #F6A35C;
+  --text: #FFFFFF;
+  --leise: #D9C7EC;
+  --glas: rgba(255, 255, 255, 0.07);
+  --glasrand: rgba(255, 255, 255, 0.18);
+  --rand: clamp(1.25rem, 6vw, 6rem);
+  --px: 0; --py: 0; --sy: 0;
+  --mx: 70vw; --my: 20vh;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body {
   margin: 0;
-  background: var(--papier);
-  color: var(--tinte);
-  font-family: var(--schrift);
+  background: var(--nacht);
+  color: var(--text);
+  font-family: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
-  line-height: 1.5;
-  font-optical-sizing: auto;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--punkt); outline-offset: 4px; border-radius: 4px; }
-::selection { background: var(--punkt); color: var(--papier); }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: 8px; }
+::selection { background: var(--pink); color: var(--nacht); }
 
-#raster {
+/* ---------- Hintergrund ---------- */
+.kulisse {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
 }
-.kopf, main, .fuss { position: relative; z-index: 1; }
-
-/* Kopfzeile */
-.kopf {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.25rem var(--rand);
-  font-weight: 500;
+.kulisse svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bahn { animation: einfahren 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.bahn:nth-of-type(1) { animation-delay: 0s; }
+.bahn:nth-of-type(2) { animation-delay: 0.1s; }
+.bahn:nth-of-type(3) { animation-delay: 0.2s; }
+.bahn:nth-of-type(4) { animation-delay: 0.3s; }
+.bahn:nth-of-type(5) { animation-delay: 0.4s; }
+@keyframes einfahren {
+  from { transform: translate(420px, 160px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
 }
-.thema {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 1.5px solid var(--tinte);
-  border-radius: 99px;
-  padding: 0.3em 0.9em 0.3em 0.75em;
-  cursor: pointer;
+.bahn circle, .teil {
+  transform: translate(
+    calc(var(--px) * var(--t) * 1px),
+    calc(var(--py) * var(--t) * 1px - var(--sy) * var(--t) * 2.2px)
+  );
+  will-change: transform;
+}
+.bahn .flaeche { filter: drop-shadow(-26px 0 34px rgba(8, 2, 24, 0.55)); }
+.bahn .kante { fill: none; stroke-width: 3; filter: drop-shadow(0 0 7px rgba(228, 85, 181, 0.75)); }
+
+.schein {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 380px at var(--mx) var(--my), rgba(228, 85, 181, 0.28), transparent 70%);
+  mix-blend-mode: screen;
+}
+
+/* schwebende Formen */
+.teil { position: absolute; }
+.kugel {
+  border-radius: 50%;
+  animation: schweben 9s ease-in-out infinite alternate;
+}
+.kugel.a { left: 23%; top: 22%; width: clamp(60px, 6vw, 96px); aspect-ratio: 1; background: linear-gradient(160deg, #8F3BF0, #4A14A0); --t: 0.06; }
+.kugel.b { right: 9%; top: 62%; width: clamp(64px, 6.5vw, 104px); aspect-ratio: 1; background: linear-gradient(200deg, #E455B5, #8A1E8E); opacity: 0.8; --t: 0.09; animation-delay: -4s; }
+@keyframes schweben {
+  from { translate: 0 -14px; }
+  to   { translate: 0 14px; }
+}
+.schraffur {
+  width: clamp(140px, 17vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-linear-gradient(35deg, rgba(190, 120, 255, 0.5) 0 1.5px, transparent 1.5px 13px);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+          mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+}
+.schraffur.a { left: 6%; top: 58%; --t: 0.04; }
+.schraffur.b { right: 14%; top: 50%; --t: 0.07; background: repeating-linear-gradient(35deg, rgba(240, 120, 220, 0.55) 0 1.5px, transparent 1.5px 13px); }
+.pfeile { display: flex; gap: 10px; }
+.pfeile i {
+  width: 16px; height: 18px;
+  background: var(--farbe);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: blinken 1.8s ease-in-out infinite;
+}
+.pfeile i:nth-child(2) { animation-delay: 0.2s; }
+.pfeile i:nth-child(3) { animation-delay: 0.4s; }
+.pfeile.a { left: 39%; top: 64%; --farbe: #7B2BE0; --t: 0.05; }
+.pfeile.b { right: 2.2%; top: 34%; --farbe: #F58CE6; --t: 0.1; rotate: -90deg; transform-origin: center; }
+@keyframes blinken {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+
+/* ---------- Kopf ---------- */
+.kopf {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem var(--rand);
+  transition: background 0.3s, backdrop-filter 0.3s, padding 0.3s;
+}
+.kopf.fest {
+  background: rgba(18, 5, 43, 0.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+          backdrop-filter: blur(16px) saturate(1.4);
+  padding-block: 0.65rem;
+}
+.logo {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
 }
-.thema::before {
+.logo::before {
   content: "";
-  width: 0.7em; height: 0.7em;
+  width: 0.72em; height: 0.72em;
   border-radius: 50%;
-  background: var(--punkt);
+  background: linear-gradient(135deg, var(--orange), var(--pink));
+  box-shadow: 0 0 16px rgba(228, 85, 181, 0.8);
 }
-.thema:hover { background: var(--tinte); color: var(--papier); }
+.nav { display: flex; gap: clamp(1rem, 3vw, 2.75rem); margin-inline: auto; }
+.nav a {
+  position: relative;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.82em;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  padding: 0.4em 0;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), var(--pink));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+.knoepfe { display: flex; gap: 0.6rem; }
+.pille {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  padding: 0.35em 1.3em;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.pille:hover { background: #fff; color: #5A1590; box-shadow: 0 0 24px rgba(228, 85, 181, 0.7); transform: translateY(-1px); }
+.pille.voll { background: #fff; color: #5A1590; }
+.pille.voll:hover { background: transparent; color: #fff; }
 
-/* Bühne */
+/* ---------- Bühne ---------- */
+main, .fuss { position: relative; z-index: 1; }
 .buehne {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 6rem var(--rand) clamp(2rem, 6vh, 4.5rem);
-}
-.marke {
-  margin: 0 0 0 -0.045em;
-  font-size: clamp(5rem, 34vw, 30rem);
-  line-height: 0.78;
-  font-weight: 800;
-  font-stretch: 100%;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.marke .b {
-  display: inline-block;
-  font-variation-settings: "wght" var(--w, 800), "wdth" var(--b, 100);
-}
-.punkt-heim {
-  display: inline-block;
-  width: 0.2em;
-  height: 0.2em;
-  margin-left: 0.035em;
-  vertical-align: baseline;
+  justify-content: center;
+  padding: 7rem var(--rand) 6rem;
   position: relative;
 }
-.punkt {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: var(--punkt);
-  cursor: grab;
-  touch-action: none;
-  will-change: transform;
-}
-.punkt.gegriffen { cursor: grabbing; }
-.punkt:focus-visible { outline-offset: 8px; border-radius: 50%; }
-
-.unterzeile {
-  margin: clamp(1.5rem, 4vh, 3rem) 0 0;
-  max-width: 34ch;
-  font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
-  line-height: 1.25;
-  font-weight: 500;
-  text-wrap: balance;
-}
-.unterzeile small {
-  display: block;
-  margin-top: 0.6em;
-  font-size: 0.62em;
-  font-weight: 400;
-  color: var(--leise);
-}
-
-/* Über mich */
-.ueber {
-  padding: clamp(4rem, 12vh, 9rem) var(--rand);
-  display: grid;
-  gap: clamp(2rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: start;
-}
-.ueber h2 {
+.buehne h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 1.1rem + 3vw, 3.75rem);
-  line-height: 1.08;
-  font-weight: 600;
+  font-size: clamp(2.9rem, 8.2vw, 7.25rem);
+  line-height: 0.95;
+  font-weight: 800;
   letter-spacing: -0.02em;
-  max-width: 20ch;
-  text-wrap: balance;
+  text-transform: uppercase;
+  text-shadow: 0 6px 40px rgba(18, 5, 43, 0.6);
 }
-.ueber p { margin: 1.5rem 0 0; max-width: 56ch; }
-.fakten { margin: 0.4rem 0 0; }
-.fakten div {
-  padding: 0.9rem 0;
-  border-top: 1.5px solid var(--linie);
+.buehne h1 span {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.5em;
+  font-weight: 300;
+  letter-spacing: 0.02em;
 }
-.fakten div:last-child { border-bottom: 1.5px solid var(--linie); }
-.fakten dt { color: var(--leise); font-size: 0.85em; }
-.fakten dd { margin: 0.1rem 0 0; font-weight: 500; }
-
-/* Links */
-.wege { padding: 0 0 clamp(4rem, 10vh, 8rem); }
-.wege h2 {
-  margin: 0 var(--rand) 1rem;
-  font-size: 1em;
-  font-weight: 500;
+.buehne p {
+  margin: 1.75rem 0 0;
+  max-width: 46ch;
   color: var(--leise);
+  font-size: 1.1em;
 }
-.wege ul { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--tinte); }
-.weg {
-  --mx: 0px;
-  --my: 50%;
+.mehr {
+  align-self: flex-start;
+  margin-top: 2.25rem;
   position: relative;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: clamp(1rem, 3vw, 2rem) var(--rand);
-  border-bottom: 1.5px solid var(--tinte);
+  overflow: hidden;
+  display: inline-flex;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 99px;
+  padding: 0.7em 2.6em;
+  font-weight: 500;
   text-decoration: none;
   isolation: isolate;
-  transition: color 0.25s;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.mehr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--violett), var(--pink), var(--orange));
+  transform: translateX(-101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mehr:hover, .mehr:focus-visible { border-color: transparent; box-shadow: 0 8px 36px rgba(228, 85, 181, 0.55); }
+.mehr:hover::before, .mehr:focus-visible::before { transform: none; }
+.runter {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  width: 44px; height: 44px;
+  margin-left: -22px;
+  display: grid;
+  place-items: center;
+  animation: wippen 1.8s ease-in-out infinite;
+}
+.runter svg { width: 30px; height: 30px; }
+@keyframes wippen {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+/* ---------- Inhalt ---------- */
+.abschnitt { padding: clamp(4rem, 12vh, 8rem) var(--rand); }
+.abschnitt h2 {
+  margin: 0;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 4rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+.abschnitt h2 + p { margin: 1.5rem 0 0; max-width: 58ch; color: var(--leise); }
+
+.karten {
+  margin: 3rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  perspective: 1200px;
+}
+.karte {
+  --kx: 50%; --ky: 0%; --rx: 0deg; --ry: 0deg;
+  position: relative;
+  padding: 1.75rem 1.6rem 1.9rem;
+  border: 1px solid var(--glasrand);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle 240px at var(--kx) var(--ky), rgba(255, 255, 255, 0.2), transparent 70%),
+    var(--glas);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+          backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 20px 50px rgba(8, 2, 24, 0.35);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s ease-out, border-color 0.25s;
+}
+.karte:hover { border-color: rgba(255, 255, 255, 0.45); }
+.karte h3 { margin: 0; font-size: 1.3em; font-weight: 700; line-height: 1.15; }
+.karte p { margin: 0.6rem 0 0; color: var(--leise); font-size: 0.95em; }
+.karte .zeichen {
+  display: block;
+  width: 44px; height: 44px;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--orange), var(--pink) 55%, var(--violett));
+  box-shadow: 0 8px 24px rgba(228, 85, 181, 0.45);
+  padding: 10px;
+}
+.karte .zeichen svg { display: block; width: 100%; height: 100%; }
+
+.eckdaten {
+  margin: 3rem 0 0;
+  display: grid;
+  gap: 0 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.eckdaten div { padding: 1rem 0; border-top: 1px solid var(--glasrand); }
+.eckdaten dt { color: var(--leise); font-size: 0.85em; }
+.eckdaten dd { margin: 0.15rem 0 0; font-weight: 600; }
+
+.wege { margin: 2.5rem 0 0; padding: 0; list-style: none; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.weg {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 2rem 2rem 2.2rem;
+  border: 1px solid var(--glasrand);
+  border-radius: 22px;
+  background: var(--glas);
+  -webkit-backdrop-filter: blur(18px);
+          backdrop-filter: blur(18px);
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 .weg::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--punkt);
-  clip-path: circle(var(--r) at var(--mx) var(--my));
-  transition: --r 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: linear-gradient(120deg, var(--violett), var(--magenta) 50%, var(--orange));
+  opacity: 0;
+  transition: opacity 0.35s;
 }
-.weg:hover, .weg:focus-visible { color: var(--papier); }
-.weg:hover::before, .weg:focus-visible::before { --r: 150%; }
-.weg:focus-visible { outline-offset: -6px; }
-.weg b {
-  font-size: clamp(2.25rem, 1rem + 7vw, 7rem);
-  line-height: 1;
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  transition: font-variation-settings 0.4s;
-  font-variation-settings: "wght" 700, "wdth" 100;
-}
-.weg:hover b, .weg:focus-visible b { font-variation-settings: "wght" 800, "wdth" 82; }
-.weg span { text-align: right; font-weight: 500; }
+.weg:hover, .weg:focus-visible { transform: translateY(-4px); box-shadow: 0 24px 60px rgba(192, 47, 166, 0.45); border-color: transparent; }
+.weg:hover::before, .weg:focus-visible::before { opacity: 1; }
+.weg b { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem); line-height: 1; font-weight: 800; letter-spacing: -0.02em; }
+.weg span { color: var(--leise); }
+.weg:hover span, .weg:focus-visible span { color: #fff; }
+.weg svg { position: absolute; right: 1.6rem; top: 1.6rem; width: 28px; height: 28px; transition: transform 0.3s; }
+.weg:hover svg, .weg:focus-visible svg { transform: translate(4px, -4px); }
 
-/* Fuß */
+/* ---------- Fuß ---------- */
 .fuss {
-  padding: 0 var(--rand) 3rem;
+  padding: 2rem var(--rand) 3rem;
   color: var(--leise);
   font-size: 0.85em;
+  border-top: 1px solid var(--glasrand);
+  background: rgba(18, 5, 43, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
 }
-.fuss details { max-width: 62ch; }
-.fuss summary { cursor: pointer; color: var(--tinte); font-weight: 500; width: fit-content; }
+.fuss details { max-width: 64ch; }
+.fuss summary { cursor: pointer; color: #fff; font-weight: 600; width: fit-content; }
 .fuss p { margin: 0.75rem 0 0; }
-.fuss .stand { margin-top: 1.5rem; }
 
-@media (max-width: 760px) {
-  .ueber { grid-template-columns: 1fr; }
-  .weg { flex-direction: column; gap: 0.25rem; }
-  .weg span { text-align: left; }
+/* ---------- Einblenden beim Scrollen ---------- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .auf {
+      animation: auftauchen linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    @keyframes auftauchen {
+      from { opacity: 0; translate: 0 48px; scale: 0.96; }
+      to   { opacity: 1; translate: 0 0; scale: 1; }
+    }
+  }
 }
 
-/* Themenwechsel: der neue Farbton breitet sich als Punkt aus */
-::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-::view-transition-new(root) { z-index: 2; }
-::view-transition-old(root) { z-index: 1; }
+@media (max-width: 860px) {
+  .nav { display: none; }
+  .knoepfe { margin-left: auto; }
+  .pfeile.a, .pfeile.b, .schraffur.b { display: none; }
+}
+@media (max-width: 420px) {
+  .pille { padding-inline: 0.9em; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .weg::before, .weg b, .weg { transition: none; }
+  .bahn, .kugel, .pfeile i, .runter { animation: none; }
+  .karte, .weg, .mehr::before { transition: none; }
 }
 </style>
 </head>
 <body>
-<canvas id="raster" aria-hidden="true"></canvas>
 
-<header class="kopf">
-  <span>Tomas Kühn</span>
-  <button class="thema" id="thema" type="button">Dunkel</button>
+<div class="kulisse" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="grund" x1="0" y1="900" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#0E0424"/>
+        <stop offset="0.45" stop-color="#2A0A52"/>
+        <stop offset="0.8" stop-color="#8E1F98"/>
+        <stop offset="1" stop-color="#D24BB0"/>
+      </linearGradient>
+      <linearGradient id="f1" x1="250" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#3A1484"/><stop offset="1" stop-color="#1B0840"/>
+      </linearGradient>
+      <linearGradient id="f2" x1="560" y1="0" x2="1300" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#5C1798"/><stop offset="1" stop-color="#2A0A48"/>
+      </linearGradient>
+      <linearGradient id="f3" x1="860" y1="0" x2="1560" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#8E1F98"/><stop offset="1" stop-color="#3C0E55"/>
+      </linearGradient>
+      <linearGradient id="f4" x1="1150" y1="900" x2="1700" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7A2180"/><stop offset="0.6" stop-color="#D84DB2"/><stop offset="1" stop-color="#F6A35C"/>
+      </linearGradient>
+      <linearGradient id="f5" x1="1300" y1="0" x2="1800" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#7A2478"/><stop offset="1" stop-color="#3A1050"/>
+      </linearGradient>
+      <linearGradient id="k1" x1="0" y1="900" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#5A22D0"/><stop offset="1" stop-color="#7B2BE0" stop-opacity="0.3"/>
+      </linearGradient>
+      <linearGradient id="k2" x1="0" y1="900" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#F0506A"/><stop offset="0.4" stop-color="#9A35E8"/><stop offset="1" stop-color="#C02FA6" stop-opacity="0.4"/>
+      </linearGradient>
+      <linearGradient id="k3" x1="0" y1="900" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#C02FA6" stop-opacity="0.5"/><stop offset="0.6" stop-color="#E455B5"/><stop offset="1" stop-color="#F6A35C"/>
+      </linearGradient>
+      <linearGradient id="k4" x1="0" y1="900" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#E455B5" stop-opacity="0.6"/><stop offset="1" stop-color="#FFC27A"/>
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="900" fill="url(#grund)"/>
+    <g class="bahn"><circle class="flaeche" style="--t:0.012" cx="1900" cy="1500" r="1900" fill="url(#f1)"/><circle class="kante" style="--t:0.012" cx="1900" cy="1500" r="1900" stroke="url(#k1)"/></g>
+    <g class="bahn"><circle class="flaeche" style="--t:0.022" cx="2200" cy="1600" r="1800" fill="url(#f2)"/><circle class="kante" style="--t:0.022" cx="2200" cy="1600" r="1800" stroke="url(#k2)"/></g>
+    <g class="bahn"><circle class="flaeche" style="--t:0.034" cx="2500" cy="1500" r="1750" fill="url(#f3)"/><circle class="kante" style="--t:0.034" cx="2500" cy="1500" r="1750" stroke="url(#k3)"/></g>
+    <g class="bahn"><circle class="flaeche" style="--t:0.048" cx="2700" cy="1300" r="1600" fill="url(#f4)"/><circle class="kante" style="--t:0.048" cx="2700" cy="1300" r="1600" stroke="url(#k4)"/></g>
+    <g class="bahn"><circle class="flaeche" style="--t:0.065" cx="2120" cy="1720" r="1100" fill="url(#f5)"/><circle class="kante" style="--t:0.065" cx="2120" cy="1720" r="1100" stroke="url(#k3)"/></g>
+  </svg>
+  <div class="schein"></div>
+  <div class="teil kugel a"></div>
+  <div class="teil kugel b"></div>
+  <div class="teil schraffur a"></div>
+  <div class="teil schraffur b"></div>
+  <div class="teil pfeile a"><i></i><i></i><i></i></div>
+  <div class="teil pfeile b"><i></i><i></i><i></i></div>
+</div>
+
+<header class="kopf" id="kopf">
+  <a class="logo" href="#start" aria-label="tomk Punkt, zum Seitenanfang">tomk.</a>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <a href="#start">Start</a>
+    <a href="#ueber">Über mich</a>
+    <a href="#schwerpunkte">Schwerpunkte</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <div class="knoepfe">
+    <a class="pille" href="https://github.com/tomkpunkt" rel="me noopener">GitHub</a>
+    <a class="pille voll" href="https://www.linkedin.com/in/tomas-k%C3%BChn-a276b9437/" rel="me noopener">LinkedIn</a>
+  </div>
 </header>
 
 <main>
-  <section class="buehne">
-    <h1 class="marke" id="marke" aria-label="tomk Punkt"><span class="b" aria-hidden="true">t</span><span class="b" aria-hidden="true">o</span><span class="b" aria-hidden="true">m</span><span class="b" aria-hidden="true">k</span><span class="punkt-heim"><button class="punkt" id="punkt" type="button" aria-label="Punkt anstupsen"></button></span></h1>
-    <p class="unterzeile">Tomas Kühn, Softwareentwickler in Berlin.
-      <small>Den Punkt kannst du greifen, ziehen und loslassen.</small>
-    </p>
+  <section class="buehne" id="start">
+    <h1>Tomas Kühn <span>Softwareentwickler in Berlin</span></h1>
+    <p>Senior Softwareentwickler bei i-net software. Ich baue Helpdesk- und Reporting-Software, mit der andere ihre Arbeit erledigen.</p>
+    <a class="mehr" href="#ueber">Mehr erfahren</a>
+    <a class="runter" href="#ueber" aria-label="Weiter nach unten">
+      <svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11l9 9 9-9"/></svg>
+    </a>
   </section>
 
-  <section class="ueber">
-    <div>
-      <h2>Ich baue Software, mit der andere ihre Arbeit erledigen.</h2>
-      <p>Als Senior Softwareentwickler bei i-net software arbeite ich an Helpdesk- und Reporting-Software: von der Oberfläche, die man gern benutzt, bis zum Bericht, der am Ende stimmen muss. Dazu gehört für mich inzwischen selbstverständlich, mit KI-Werkzeugen zu entwickeln.</p>
-    </div>
-    <dl class="fakten">
+  <section class="abschnitt" id="ueber">
+    <h2 class="auf">Software, die man gern benutzt</h2>
+    <p class="auf">Bei i-net software arbeite ich an Helpdesk- und Reporting-Software: von der Oberfläche, die sich gut anfühlt, bis zum Bericht, der am Ende stimmen muss. Dazu gehört für mich inzwischen selbstverständlich, mit KI-Werkzeugen zu entwickeln.</p>
+    <dl class="eckdaten auf">
       <div><dt>Arbeit</dt><dd>Senior Softwareentwickler, i-net software GmbH</dd></div>
-      <div><dt>Schwerpunkte</dt><dd>Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development</dd></div>
       <div><dt>Studium</dt><dd>Hochschule für Technik und Wirtschaft Berlin</dd></div>
       <div><dt>Ort</dt><dd>Berlin</dd></div>
     </dl>
   </section>
 
-  <section class="wege" aria-labelledby="wege-titel">
-    <h2 id="wege-titel">Hier findest du mich</h2>
-    <ul>
-      <li><a class="weg" href="https://github.com/tomkpunkt" rel="me noopener"><b>GitHub</b><span>Code und Projekte</span></a></li>
-      <li><a class="weg" href="https://www.linkedin.com/in/tomas-k%C3%BChn-a276b9437/" rel="me noopener"><b>LinkedIn</b><span>Beruflicher Werdegang und Kontakt</span></a></li>
+  <section class="abschnitt" id="schwerpunkte">
+    <h2 class="auf">Schwerpunkte</h2>
+    <ul class="karten">
+      <li class="karte auf">
+        <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg></span>
+        <h3>Helpdesk-Software</h3>
+        <p>Anfragen annehmen, zuordnen und lösen, ohne dass etwas verloren geht.</p>
+      </li>
+      <li class="karte auf">
+        <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>
+        <h3>Reporting-Software</h3>
+        <p>Daten so aufbereiten, dass aus Zahlen lesbare Berichte werden.</p>
+      </li>
+      <li class="karte auf">
+        <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h5"/></svg></span>
+        <h3>UI/UX</h3>
+        <p>Oberflächen, die man versteht, ohne ein Handbuch aufzuschlagen.</p>
+      </li>
+      <li class="karte auf">
+        <span class="zeichen"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span>
+        <h3>AI-assisted Development</h3>
+        <p>Entwickeln mit KI-Werkzeugen als festem Teil des Alltags.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="abschnitt" id="kontakt">
+    <h2 class="auf">Hier findest du mich</h2>
+    <ul class="wege">
+      <li class="auf"><a class="weg" href="https://github.com/tomkpunkt" rel="me noopener">
+        <b>GitHub</b><span>Code und Projekte</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a></li>
+      <li class="auf"><a class="weg" href="https://www.linkedin.com/in/tomas-k%C3%BChn-a276b9437/" rel="me noopener">
+        <b>LinkedIn</b><span>Beruflicher Werdegang und Kontakt</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+      </a></li>
     </ul>
   </section>
 </main>
@@ -317,7 +550,7 @@ a { color: inherit; }
     <p>Diese Seite setzt keine Cookies, speichert nichts in deinem Browser, zählt keine Besuche und lädt nichts von fremden Servern. Auch die Schrift liegt auf dieser Seite selbst.</p>
     <p>Gehostet wird die Seite bei GitHub Pages. GitHub verarbeitet beim Abruf technisch bedingt deine IP-Adresse; Näheres steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>. Verantwortlich für den Inhalt: Tomas Kühn, Berlin.</p>
   </details>
-  <p class="stand">Tomas Kühn, Berlin</p>
+  <p>Tomas Kühn, Berlin</p>
 </footer>
 
 <script>
@@ -325,288 +558,56 @@ a { color: inherit; }
   "use strict";
   const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const wurzel = document.documentElement;
-  const leinwand = document.getElementById("raster");
-  const ctx = leinwand.getContext("2d");
-  const punkt = document.getElementById("punkt");
-  const buchstaben = [...document.querySelectorAll(".marke .b")];
-  const themaKnopf = document.getElementById("thema");
+  const kopf = document.getElementById("kopf");
 
-  /* ---------- Farben ---------- */
-  let farbe = {};
-  function farbenLesen() {
-    const s = getComputedStyle(wurzel);
-    farbe = {
-      tinte: s.getPropertyValue("--tinte").trim(),
-      punkt: s.getPropertyValue("--punkt").trim(),
-      funke: s.getPropertyValue("--funke").trim()
-    };
-  }
+  /* Kopfzeile bekommt beim Scrollen einen Glas-Hintergrund */
+  const kopfPruefen = () => kopf.classList.toggle("fest", scrollY > 40);
+  kopfPruefen();
 
-  /* ---------- Thema ---------- */
-  function istDunkel() {
-    const t = wurzel.dataset.thema;
-    if (t) return t === "dunkel";
-    return matchMedia("(prefers-color-scheme: dark)").matches;
-  }
-  function themaBeschriften() { themaKnopf.textContent = istDunkel() ? "Hell" : "Dunkel"; }
-  function themaSetzen(dunkel) {
-    wurzel.dataset.thema = dunkel ? "dunkel" : "hell";
-    themaBeschriften();
-    farbenLesen();
-    zeichnen(performance.now());
-  }
-  themaKnopf.addEventListener("click", () => {
-    const ziel = !istDunkel();
-    if (ruhig || !document.startViewTransition) { themaSetzen(ziel); return; }
-    const k = themaKnopf.getBoundingClientRect();
-    const x = k.left + k.height / 2, y = k.top + k.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const wechsel = document.startViewTransition(() => themaSetzen(ziel));
-    wechsel.ready.then(() => {
-      wurzel.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
-      );
-    });
-  });
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-    themaBeschriften(); farbenLesen(); zeichnen(performance.now());
-  });
-
-  /* ---------- Raster ---------- */
-  const ABSTAND = 30;
-  let breite = 0, hoehe = 0;
-  function groesse() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    breite = innerWidth; hoehe = innerHeight;
-    leinwand.width = Math.round(breite * dpr);
-    leinwand.height = Math.round(hoehe * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  const zeiger = { x: -9999, y: -9999, da: false };
-  const wellen = [];           // { x, y, start, kraft }
-  const WELLE_TEMPO = 620;     // px pro Sekunde
-  const WELLE_DAUER = 2.4;     // Sekunden
-
-  function welle(x, y, kraft) {
-    if (ruhig) return;
-    wellen.push({ x, y, start: performance.now(), kraft: Math.min(1.6, Math.max(0.35, kraft)) });
-    if (wellen.length > 6) wellen.shift();
-    wecken();
-  }
-
-  // Der große Punkt verdrängt das Raster ebenfalls, sobald er unterwegs ist
-  const koerper = { x: 0, y: 0, r: 0, aktiv: false };
-
-  function zeichnen(jetzt) {
-    ctx.clearRect(0, 0, breite, hoehe);
-    const ZR = 150;
-    const KR = koerper.r * 1.9;
-    const versatzX = (breite % ABSTAND) / 2, versatzY = (hoehe % ABSTAND) / 2;
-
-    ctx.fillStyle = farbe.tinte;
-    ctx.globalAlpha = 0.2;
-    const bewegt = [];
-    for (let gy = versatzY; gy <= hoehe; gy += ABSTAND) {
-      for (let gx = versatzX; gx <= breite; gx += ABSTAND) {
-        let ox = 0, oy = 0;
-        if (zeiger.da) {
-          const dx = gx - zeiger.x, dy = gy - zeiger.y, d = Math.hypot(dx, dy);
-          if (d < ZR && d > 0.01) {
-            const k = (1 - d / ZR) ** 2 * 20;
-            ox += dx / d * k; oy += dy / d * k;
-          }
-        }
-        if (koerper.aktiv) {
-          const dx = gx - koerper.x, dy = gy - koerper.y, d = Math.hypot(dx, dy);
-          if (d < KR && d > 0.01) {
-            const k = (1 - d / KR) ** 1.5 * koerper.r * 0.55;
-            ox += dx / d * k; oy += dy / d * k;
-          }
-        }
-        for (let i = 0; i < wellen.length; i++) {
-          const w = wellen[i];
-          const alter = (jetzt - w.start) / 1000;
-          const dx = gx - w.x, dy = gy - w.y, d = Math.hypot(dx, dy);
-          const ph = d - alter * WELLE_TEMPO;
-          if (ph > -110 && ph < 110 && d > 0.01) {
-            const k = Math.exp(-((ph / 46) ** 2)) * 16 * w.kraft * (1 - alter / WELLE_DAUER);
-            ox += dx / d * k; oy += dy / d * k;
-          }
-        }
-        const m = Math.hypot(ox, oy);
-        if (m < 0.4) ctx.fillRect(gx - 1, gy - 1, 2, 2);
-        else bewegt.push(gx + ox, gy + oy, m);
-      }
-    }
-    for (let i = 0; i < bewegt.length; i += 3) {
-      const m = bewegt[i + 2];
-      const t = Math.min(1, m / 14);
-      ctx.globalAlpha = 0.25 + t * 0.75;
-      ctx.fillStyle = t > 0.3 ? farbe.punkt : farbe.tinte;
-      ctx.beginPath();
-      ctx.arc(bewegt[i], bewegt[i + 1], 1.1 + t * 2.6, 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  /* ---------- Der Punkt: Feder, Wurf, Welle ---------- */
-  const p = { x: 0, y: 0, vx: 0, vy: 0, gegriffen: false, unterwegs: false, greifX: 0, greifY: 0, bewegtSeitGriff: 0, letzteZeit: 0 };
-  const FEDER = ruhig ? 260 : 150;
-  const DAEMPFUNG = ruhig ? 32 : 8.5;
-
-  function heim() {
-    const r = punkt.parentElement.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 };
-  }
-
-  punkt.addEventListener("pointerdown", (e) => {
-    if (e.button) return;
-    punkt.setPointerCapture(e.pointerId);
-    p.gegriffen = true; p.unterwegs = true;
-    p.greifX = e.clientX - p.x; p.greifY = e.clientY - p.y;
-    p.bewegtSeitGriff = 0; p.vx = p.vy = 0; p.letzteZeit = e.timeStamp;
-    punkt.classList.add("gegriffen");
-    wecken();
-  });
-  punkt.addEventListener("pointermove", (e) => {
-    if (!p.gegriffen) return;
-    const nx = e.clientX - p.greifX, ny = e.clientY - p.greifY;
-    const dt = Math.max(0.004, (e.timeStamp - p.letzteZeit) / 1000);
-    p.vx = p.vx * 0.5 + (nx - p.x) / dt * 0.5;
-    p.vy = p.vy * 0.5 + (ny - p.y) / dt * 0.5;
-    p.bewegtSeitGriff += Math.hypot(nx - p.x, ny - p.y);
-    p.x = nx; p.y = ny; p.letzteZeit = e.timeStamp;
-    wecken();
-  });
-  function loslassen(e) {
-    if (!p.gegriffen) return;
-    p.gegriffen = false;
-    punkt.classList.remove("gegriffen");
-    if (e.timeStamp - p.letzteZeit > 80) p.vx = p.vy = 0;
-    if (p.bewegtSeitGriff < 5) stups();
-    wecken();
-  }
-  punkt.addEventListener("pointerup", loslassen);
-  punkt.addEventListener("pointercancel", loslassen);
-  // Tastatur: Enter oder Leertaste stupst den Punkt an
-  punkt.addEventListener("click", (e) => { if (e.detail === 0) stups(); });
-
-  function stups() {
-    const h = heim();
-    welle(h.x + p.x, h.y + p.y, 1);
-    if (!ruhig) { p.vy -= 900; p.vx += (Math.random() - 0.5) * 500; }
-    p.unterwegs = true;
-    wecken();
-  }
-
-  function punktSchritt(dt) {
-    if (!p.unterwegs) return;
-    if (!p.gegriffen) {
-      const vorher = Math.hypot(p.x, p.y);
-      p.vx += (-FEDER * p.x - DAEMPFUNG * p.vx) * dt;
-      p.vy += (-FEDER * p.y - DAEMPFUNG * p.vy) * dt;
-      p.x += p.vx * dt; p.y += p.vy * dt;
-      const nachher = Math.hypot(p.x, p.y);
-      const tempo = Math.hypot(p.vx, p.vy);
-      // Beim Durchschwingen durch die Ruhelage schlägt er eine Welle
-      const h = heim();
-      if (vorher > h.r * 0.6 && nachher <= h.r * 0.6 && tempo > 500) welle(h.x, h.y, tempo / 1500);
-      if (nachher < 0.3 && tempo < 4) { p.x = p.y = p.vx = p.vy = 0; p.unterwegs = false; }
-    }
-    const tempo = Math.hypot(p.vx, p.vy);
-    const s = ruhig ? 0 : Math.min(0.32, tempo / 4200);
-    const winkel = Math.atan2(p.vy, p.vx);
-    punkt.style.transform = (p.x || p.y || s)
-      ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${winkel.toFixed(3)}rad) scale(${(1 + s).toFixed(3)}, ${(1 - s).toFixed(3)})`
-      : "";
-    const h = heim();
-    koerper.x = h.x + p.x; koerper.y = h.y + p.y; koerper.r = h.r;
-    koerper.aktiv = p.unterwegs && Math.hypot(p.x, p.y) > h.r * 0.5;
-  }
-
-  /* ---------- Buchstaben reagieren auf den Zeiger ---------- */
-  const gewicht = buchstaben.map(() => ({ ist: 0, soll: 0 }));
-  function buchstabenSchritt() {
-    if (ruhig) return false;
-    let unruhe = false;
-    const ziele = [];
-    // Der Zeiger und der fliegende Punkt machen die Buchstaben schlank
-    if (zeiger.da) ziele.push(zeiger);
-    if (koerper.aktiv) ziele.push(koerper);
-    buchstaben.forEach((el, i) => {
-      const g = gewicht[i];
-      g.soll = 0;
-      if (ziele.length) {
-        const r = el.getBoundingClientRect();
-        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-        const reichweite = r.height * 0.75;
-        for (const z of ziele) {
-          const d = Math.hypot(z.x - cx, z.y - cy);
-          g.soll = Math.max(g.soll, Math.max(0, 1 - d / reichweite));
-        }
-      }
-      g.ist += (g.soll - g.ist) * 0.16;
-      if (Math.abs(g.soll - g.ist) > 0.004) unruhe = true; else g.ist = g.soll;
-      el.style.setProperty("--w", Math.round(800 - g.ist * 600));
-      el.style.setProperty("--b", (100 - g.ist * 25).toFixed(1));
-    });
-    return unruhe;
-  }
-
-  /* ---------- Schleife: läuft nur, solange sich etwas bewegt ---------- */
-  let laeuft = false, zuletzt = 0, wachBis = 0;
-  function wecken() {
-    wachBis = performance.now() + 400;
-    if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(bild); }
-  }
-  function bild(jetzt) {
-    const dt = Math.min(0.033, (jetzt - zuletzt) / 1000);
-    zuletzt = jetzt;
-    // in zwei Teilschritten rechnen, damit die Feder stabil bleibt
-    punktSchritt(dt / 2); punktSchritt(dt / 2);
-    for (let i = wellen.length - 1; i >= 0; i--) {
-      if ((jetzt - wellen[i].start) / 1000 > WELLE_DAUER) wellen.splice(i, 1);
-    }
-    const unruhe = buchstabenSchritt();
-    zeichnen(jetzt);
-    if (p.unterwegs || wellen.length || unruhe || jetzt < wachBis) requestAnimationFrame(bild);
+  /* Parallaxe: Zeiger und Scrollen verschieben die Ebenen unterschiedlich stark */
+  let zielX = 0, zielY = 0, istX = 0, istY = 0, laeuft = false;
+  function bild() {
+    istX += (zielX - istX) * 0.08;
+    istY += (zielY - istY) * 0.08;
+    wurzel.style.setProperty("--px", istX.toFixed(2));
+    wurzel.style.setProperty("--py", istY.toFixed(2));
+    if (Math.abs(zielX - istX) > 0.2 || Math.abs(zielY - istY) > 0.2) requestAnimationFrame(bild);
     else laeuft = false;
   }
-
-  /* ---------- Zeiger ---------- */
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType === "touch" || ruhig) return;
-    zeiger.x = e.clientX; zeiger.y = e.clientY; zeiger.da = true;
-    wecken();
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => { zeiger.da = false; wecken(); });
-  addEventListener("blur", () => { zeiger.da = false; wecken(); });
-  addEventListener("scroll", () => { if (p.unterwegs || zeiger.da) wecken(); }, { passive: true });
-  addEventListener("resize", () => { groesse(); zeichnen(performance.now()); });
-
-  /* ---------- Linkzeilen: Füllung wächst vom Zeiger aus ---------- */
-  document.querySelectorAll(".weg").forEach((a) => {
-    const setzen = (e) => {
-      const r = a.getBoundingClientRect();
-      a.style.setProperty("--mx", (e.clientX - r.left) + "px");
-      a.style.setProperty("--my", (e.clientY - r.top) + "px");
-    };
-    a.addEventListener("pointerenter", setzen);
-    a.addEventListener("pointermove", setzen);
-  });
-
-  /* ---------- Start ---------- */
-  farbenLesen();
-  themaBeschriften();
-  groesse();
-  zeichnen(performance.now());
-  // Einmal zur Begrüßung: der Punkt fällt an seinen Platz und schlägt eine Welle
   if (!ruhig) {
-    const los = () => { p.y = -Math.min(innerHeight * 0.6, 520); p.vy = 0; p.unterwegs = true; wecken(); };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(los, 150));
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      zielX = e.clientX - innerWidth / 2;
+      zielY = e.clientY - innerHeight / 2;
+      wurzel.style.setProperty("--mx", e.clientX + "px");
+      wurzel.style.setProperty("--my", e.clientY + "px");
+      if (!laeuft) { laeuft = true; requestAnimationFrame(bild); }
+    }, { passive: true });
+  }
+  addEventListener("scroll", () => {
+    kopfPruefen();
+    if (!ruhig) wurzel.style.setProperty("--sy", Math.min(scrollY, 3000).toFixed(0));
+  }, { passive: true });
+
+  /* Karten neigen sich zum Zeiger und bekommen einen Lichtfleck */
+  if (!ruhig) {
+    document.querySelectorAll(".karte").forEach((k) => {
+      k.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        const r = k.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        k.style.setProperty("--kx", (x * 100).toFixed(1) + "%");
+        k.style.setProperty("--ky", (y * 100).toFixed(1) + "%");
+        k.style.setProperty("--ry", ((x - 0.5) * 14).toFixed(2) + "deg");
+        k.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
+      });
+      k.addEventListener("pointerleave", () => {
+        k.style.setProperty("--rx", "0deg");
+        k.style.setProperty("--ry", "0deg");
+        k.style.setProperty("--kx", "50%");
+        k.style.setProperty("--ky", "0%");
+      });
+    });
   }
 })();
 </script>

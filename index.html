@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tomk. – Tomas Kühn, Softwareentwickler in Berlin</title>
+<meta name="description" content="Tomas Kühn, Senior Softwareentwickler bei i-net software in Berlin: Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development.">
+<meta property="og:title" content="tomk. – Tomas Kühn">
+<meta property="og:description" content="Senior Softwareentwickler in Berlin. Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tomkpunkt.de/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%232F3DFF'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url("fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+}
+
+@property --r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+:root {
+  --papier: #EEF0F7;
+  --tinte: #171A33;
+  --leise: #5F6585;
+  --punkt: #2F3DFF;
+  --funke: #FFC935;
+  --linie: color-mix(in srgb, var(--tinte) 16%, transparent);
+  --schrift: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --rand: clamp(1.25rem, 5vw, 4.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+    --papier: #12142A;
+    --tinte: #E9ECF7;
+    --leise: #9CA2C4;
+    --punkt: #FFC935;
+    --funke: #6F7BFF;
+  }
+}
+:root[data-thema="dunkel"] {
+  --papier: #12142A;
+  --tinte: #E9ECF7;
+  --leise: #9CA2C4;
+  --punkt: #FFC935;
+  --funke: #6F7BFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font-family: var(--schrift);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.25rem);
+  line-height: 1.5;
+  font-optical-sizing: auto;
+  overflow-x: hidden;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--punkt); outline-offset: 4px; border-radius: 4px; }
+::selection { background: var(--punkt); color: var(--papier); }
+
+#raster {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.kopf, main, .fuss { position: relative; z-index: 1; }
+
+/* Kopfzeile */
+.kopf {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem var(--rand);
+  font-weight: 500;
+}
+.thema {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1.5px solid var(--tinte);
+  border-radius: 99px;
+  padding: 0.3em 0.9em 0.3em 0.75em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.thema::before {
+  content: "";
+  width: 0.7em; height: 0.7em;
+  border-radius: 50%;
+  background: var(--punkt);
+}
+.thema:hover { background: var(--tinte); color: var(--papier); }
+
+/* Bühne */
+.buehne {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 6rem var(--rand) clamp(2rem, 6vh, 4.5rem);
+}
+.marke {
+  margin: 0 0 0 -0.045em;
+  font-size: clamp(5rem, 34vw, 30rem);
+  line-height: 0.78;
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.marke .b {
+  display: inline-block;
+  font-variation-settings: "wght" var(--w, 800), "wdth" var(--b, 100);
+}
+.punkt-heim {
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.035em;
+  vertical-align: baseline;
+  position: relative;
+}
+.punkt {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--punkt);
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+}
+.punkt.gegriffen { cursor: grabbing; }
+.punkt:focus-visible { outline-offset: 8px; border-radius: 50%; }
+
+.unterzeile {
+  margin: clamp(1.5rem, 4vh, 3rem) 0 0;
+  max-width: 34ch;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  line-height: 1.25;
+  font-weight: 500;
+  text-wrap: balance;
+}
+.unterzeile small {
+  display: block;
+  margin-top: 0.6em;
+  font-size: 0.62em;
+  font-weight: 400;
+  color: var(--leise);
+}
+
+/* Über mich */
+.ueber {
+  padding: clamp(4rem, 12vh, 9rem) var(--rand);
+  display: grid;
+  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: start;
+}
+.ueber h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.1rem + 3vw, 3.75rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.ueber p { margin: 1.5rem 0 0; max-width: 56ch; }
+.fakten { margin: 0.4rem 0 0; }
+.fakten div {
+  padding: 0.9rem 0;
+  border-top: 1.5px solid var(--linie);
+}
+.fakten div:last-child { border-bottom: 1.5px solid var(--linie); }
+.fakten dt { color: var(--leise); font-size: 0.85em; }
+.fakten dd { margin: 0.1rem 0 0; font-weight: 500; }
+
+/* Links */
+.wege { padding: 0 0 clamp(4rem, 10vh, 8rem); }
+.wege h2 {
+  margin: 0 var(--rand) 1rem;
+  font-size: 1em;
+  font-weight: 500;
+  color: var(--leise);
+}
+.wege ul { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--tinte); }
+.weg {
+  --mx: 0px;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem) var(--rand);
+  border-bottom: 1.5px solid var(--tinte);
+  text-decoration: none;
+  isolation: isolate;
+  transition: color 0.25s;
+}
+.weg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--punkt);
+  clip-path: circle(var(--r) at var(--mx) var(--my));
+  transition: --r 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.weg:hover, .weg:focus-visible { color: var(--papier); }
+.weg:hover::before, .weg:focus-visible::before { --r: 150%; }
+.weg:focus-visible { outline-offset: -6px; }
+.weg b {
+  font-size: clamp(2.25rem, 1rem + 7vw, 7rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  transition: font-variation-settings 0.4s;
+  font-variation-settings: "wght" 700, "wdth" 100;
+}
+.weg:hover b, .weg:focus-visible b { font-variation-settings: "wght" 800, "wdth" 82; }
+.weg span { text-align: right; font-weight: 500; }
+
+/* Fuß */
+.fuss {
+  padding: 0 var(--rand) 3rem;
+  color: var(--leise);
+  font-size: 0.85em;
+}
+.fuss details { max-width: 62ch; }
+.fuss summary { cursor: pointer; color: var(--tinte); font-weight: 500; width: fit-content; }
+.fuss p { margin: 0.75rem 0 0; }
+.fuss .stand { margin-top: 1.5rem; }
+
+@media (max-width: 760px) {
+  .ueber { grid-template-columns: 1fr; }
+  .weg { flex-direction: column; gap: 0.25rem; }
+  .weg span { text-align: left; }
+}
+
+/* Themenwechsel: der neue Farbton breitet sich als Punkt aus */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 2; }
+::view-transition-old(root) { z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .weg::before, .weg b, .weg { transition: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="raster" aria-hidden="true"></canvas>
+
+<header class="kopf">
+  <span>Tomas Kühn</span>
+  <button class="thema" id="thema" type="button">Dunkel</button>
+</header>
+
+<main>
+  <section class="buehne">
+    <h1 class="marke" id="marke" aria-label="tomk Punkt"><span class="b" aria-hidden="true">t</span><span class="b" aria-hidden="true">o</span><span class="b" aria-hidden="true">m</span><span class="b" aria-hidden="true">k</span><span class="punkt-heim"><button class="punkt" id="punkt" type="button" aria-label="Punkt anstupsen"></button></span></h1>
+    <p class="unterzeile">Tomas Kühn, Softwareentwickler in Berlin.
+      <small>Den Punkt kannst du greifen, ziehen und loslassen.</small>
+    </p>
+  </section>
+
+  <section class="ueber">
+    <div>
+      <h2>Ich baue Software, mit der andere ihre Arbeit erledigen.</h2>
+      <p>Als Senior Softwareentwickler bei i-net software arbeite ich an Helpdesk- und Reporting-Software: von der Oberfläche, die man gern benutzt, bis zum Bericht, der am Ende stimmen muss. Dazu gehört für mich inzwischen selbstverständlich, mit KI-Werkzeugen zu entwickeln.</p>
+    </div>
+    <dl class="fakten">
+      <div><dt>Arbeit</dt><dd>Senior Softwareentwickler, i-net software GmbH</dd></div>
+      <div><dt>Schwerpunkte</dt><dd>Helpdesk- und Reporting-Software, UI/UX, AI-assisted Development</dd></div>
+      <div><dt>Studium</dt><dd>Hochschule für Technik und Wirtschaft Berlin</dd></div>
+      <div><dt>Ort</dt><dd>Berlin</dd></div>
+    </dl>
+  </section>
+
+  <section class="wege" aria-labelledby="wege-titel">
+    <h2 id="wege-titel">Hier findest du mich</h2>
+    <ul>
+      <li><a class="weg" href="https://github.com/tomkpunkt" rel="me noopener"><b>GitHub</b><span>Code und Projekte</span></a></li>
+      <li><a class="weg" href="https://www.linkedin.com/in/tomas-k%C3%BChn-a276b9437/" rel="me noopener"><b>LinkedIn</b><span>Beruflicher Werdegang und Kontakt</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="fuss">
+  <details>
+    <summary>Datenschutz</summary>
+    <p>Diese Seite setzt keine Cookies, speichert nichts in deinem Browser, zählt keine Besuche und lädt nichts von fremden Servern. Auch die Schrift liegt auf dieser Seite selbst.</p>
+    <p>Gehostet wird die Seite bei GitHub Pages. GitHub verarbeitet beim Abruf technisch bedingt deine IP-Adresse; Näheres steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>. Verantwortlich für den Inhalt: Tomas Kühn, Berlin.</p>
+  </details>
+  <p class="stand">Tomas Kühn, Berlin</p>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wurzel = document.documentElement;
+  const leinwand = document.getElementById("raster");
+  const ctx = leinwand.getContext("2d");
+  const punkt = document.getElementById("punkt");
+  const buchstaben = [...document.querySelectorAll(".marke .b")];
+  const themaKnopf = document.getElementById("thema");
+
+  /* ---------- Farben ---------- */
+  let farbe = {};
+  function farbenLesen() {
+    const s = getComputedStyle(wurzel);
+    farbe = {
+      tinte: s.getPropertyValue("--tinte").trim(),
+      punkt: s.getPropertyValue("--punkt").trim(),
+      funke: s.getPropertyValue("--funke").trim()
+    };
+  }
+
+  /* ---------- Thema ---------- */
+  function istDunkel() {
+    const t = wurzel.dataset.thema;
+    if (t) return t === "dunkel";
+    return matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function themaBeschriften() { themaKnopf.textContent = istDunkel() ? "Hell" : "Dunkel"; }
+  function themaSetzen(dunkel) {
+    wurzel.dataset.thema = dunkel ? "dunkel" : "hell";
+    themaBeschriften();
+    farbenLesen();
+    zeichnen(performance.now());
+  }
+  themaKnopf.addEventListener("click", () => {
+    const ziel = !istDunkel();
+    if (ruhig || !document.startViewTransition) { themaSetzen(ziel); return; }
+    const k = themaKnopf.getBoundingClientRect();
+    const x = k.left + k.height / 2, y = k.top + k.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const wechsel = document.startViewTransition(() => themaSetzen(ziel));
+    wechsel.ready.then(() => {
+      wurzel.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: "cubic-bezier(0.3, 0.7, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    themaBeschriften(); farbenLesen(); zeichnen(performance.now());
+  });
+
+  /* ---------- Raster ---------- */
+  const ABSTAND = 30;
+  let breite = 0, hoehe = 0;
+  function groesse() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    breite = innerWidth; hoehe = innerHeight;
+    leinwand.width = Math.round(breite * dpr);
+    leinwand.height = Math.round(hoehe * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const zeiger = { x: -9999, y: -9999, da: false };
+  const wellen = [];           // { x, y, start, kraft }
+  const WELLE_TEMPO = 620;     // px pro Sekunde
+  const WELLE_DAUER = 2.4;     // Sekunden
+
+  function welle(x, y, kraft) {
+    if (ruhig) return;
+    wellen.push({ x, y, start: performance.now(), kraft: Math.min(1.6, Math.max(0.35, kraft)) });
+    if (wellen.length > 6) wellen.shift();
+    wecken();
+  }
+
+  // Der große Punkt verdrängt das Raster ebenfalls, sobald er unterwegs ist
+  const koerper = { x: 0, y: 0, r: 0, aktiv: false };
+
+  function zeichnen(jetzt) {
+    ctx.clearRect(0, 0, breite, hoehe);
+    const ZR = 150;
+    const KR = koerper.r * 1.9;
+    const versatzX = (breite % ABSTAND) / 2, versatzY = (hoehe % ABSTAND) / 2;
+
+    ctx.fillStyle = farbe.tinte;
+    ctx.globalAlpha = 0.2;
+    const bewegt = [];
+    for (let gy = versatzY; gy <= hoehe; gy += ABSTAND) {
+      for (let gx = versatzX; gx <= breite; gx += ABSTAND) {
+        let ox = 0, oy = 0;
+        if (zeiger.da) {
+          const dx = gx - zeiger.x, dy = gy - zeiger.y, d = Math.hypot(dx, dy);
+          if (d < ZR && d > 0.01) {
+            const k = (1 - d / ZR) ** 2 * 20;
+            ox += dx / d * k; oy += dy / d * k;
+          }
+        }
+        if (koerper.aktiv) {
+          const dx = gx - koerper.x, dy = gy - koerper.y, d = Math.hypot(dx, dy);
+          if (d < KR && d > 0.01) {
+            const k = (1 - d / KR) ** 1.5 * koerper.r * 0.55;
+            ox += dx / d * k; oy += dy / d * k;
+          }
+        }
+        for (let i = 0; i < wellen.length; i++) {
+          const w = wellen[i];
+          const alter = (jetzt - w.start) / 1000;
+          const dx = gx - w.x, dy = gy - w.y, d = Math.hypot(dx, dy);
+          const ph = d - alter * WELLE_TEMPO;
+          if (ph > -110 && ph < 110 && d > 0.01) {
+            const k = Math.exp(-((ph / 46) ** 2)) * 16 * w.kraft * (1 - alter / WELLE_DAUER);
+            ox += dx / d * k; oy += dy / d * k;
+          }
+        }
+        const m = Math.hypot(ox, oy);
+        if (m < 0.4) ctx.fillRect(gx - 1, gy - 1, 2, 2);
+        else bewegt.push(gx + ox, gy + oy, m);
+      }
+    }
+    for (let i = 0; i < bewegt.length; i += 3) {
+      const m = bewegt[i + 2];
+      const t = Math.min(1, m / 14);
+      ctx.globalAlpha = 0.25 + t * 0.75;
+      ctx.fillStyle = t > 0.3 ? farbe.punkt : farbe.tinte;
+      ctx.beginPath();
+      ctx.arc(bewegt[i], bewegt[i + 1], 1.1 + t * 2.6, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  /* ---------- Der Punkt: Feder, Wurf, Welle ---------- */
+  const p = { x: 0, y: 0, vx: 0, vy: 0, gegriffen: false, unterwegs: false, greifX: 0, greifY: 0, bewegtSeitGriff: 0, letzteZeit: 0 };
+  const FEDER = ruhig ? 260 : 150;
+  const DAEMPFUNG = ruhig ? 32 : 8.5;
+
+  function heim() {
+    const r = punkt.parentElement.getBoundingClientRect();
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 };
+  }
+
+  punkt.addEventListener("pointerdown", (e) => {
+    if (e.button) return;
+    punkt.setPointerCapture(e.pointerId);
+    p.gegriffen = true; p.unterwegs = true;
+    p.greifX = e.clientX - p.x; p.greifY = e.clientY - p.y;
+    p.bewegtSeitGriff = 0; p.vx = p.vy = 0; p.letzteZeit = e.timeStamp;
+    punkt.classList.add("gegriffen");
+    wecken();
+  });
+  punkt.addEventListener("pointermove", (e) => {
+    if (!p.gegriffen) return;
+    const nx = e.clientX - p.greifX, ny = e.clientY - p.greifY;
+    const dt = Math.max(0.004, (e.timeStamp - p.letzteZeit) / 1000);
+    p.vx = p.vx * 0.5 + (nx - p.x) / dt * 0.5;
+    p.vy = p.vy * 0.5 + (ny - p.y) / dt * 0.5;
+    p.bewegtSeitGriff += Math.hypot(nx - p.x, ny - p.y);
+    p.x = nx; p.y = ny; p.letzteZeit = e.timeStamp;
+    wecken();
+  });
+  function loslassen(e) {
+    if (!p.gegriffen) return;
+    p.gegriffen = false;
+    punkt.classList.remove("gegriffen");
+    if (e.timeStamp - p.letzteZeit > 80) p.vx = p.vy = 0;
+    if (p.bewegtSeitGriff < 5) stups();
+    wecken();
+  }
+  punkt.addEventListener("pointerup", loslassen);
+  punkt.addEventListener("pointercancel", loslassen);
+  // Tastatur: Enter oder Leertaste stupst den Punkt an
+  punkt.addEventListener("click", (e) => { if (e.detail === 0) stups(); });
+
+  function stups() {
+    const h = heim();
+    welle(h.x + p.x, h.y + p.y, 1);
+    if (!ruhig) { p.vy -= 900; p.vx += (Math.random() - 0.5) * 500; }
+    p.unterwegs = true;
+    wecken();
+  }
+
+  function punktSchritt(dt) {
+    if (!p.unterwegs) return;
+    if (!p.gegriffen) {
+      const vorher = Math.hypot(p.x, p.y);
+      p.vx += (-FEDER * p.x - DAEMPFUNG * p.vx) * dt;
+      p.vy += (-FEDER * p.y - DAEMPFUNG * p.vy) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const nachher = Math.hypot(p.x, p.y);
+      const tempo = Math.hypot(p.vx, p.vy);
+      // Beim Durchschwingen durch die Ruhelage schlägt er eine Welle
+      const h = heim();
+      if (vorher > h.r * 0.6 && nachher <= h.r * 0.6 && tempo > 500) welle(h.x, h.y, tempo / 1500);
+      if (nachher < 0.3 && tempo < 4) { p.x = p.y = p.vx = p.vy = 0; p.unterwegs = false; }
+    }
+    const tempo = Math.hypot(p.vx, p.vy);
+    const s = ruhig ? 0 : Math.min(0.32, tempo / 4200);
+    const winkel = Math.atan2(p.vy, p.vx);
+    punkt.style.transform = (p.x || p.y || s)
+      ? `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${winkel.toFixed(3)}rad) scale(${(1 + s).toFixed(3)}, ${(1 - s).toFixed(3)})`
+      : "";
+    const h = heim();
+    koerper.x = h.x + p.x; koerper.y = h.y + p.y; koerper.r = h.r;
+    koerper.aktiv = p.unterwegs && Math.hypot(p.x, p.y) > h.r * 0.5;
+  }
+
+  /* ---------- Buchstaben reagieren auf den Zeiger ---------- */
+  const gewicht = buchstaben.map(() => ({ ist: 0, soll: 0 }));
+  function buchstabenSchritt() {
+    if (ruhig) return false;
+    let unruhe = false;
+    const ziele = [];
+    // Der Zeiger und der fliegende Punkt machen die Buchstaben schlank
+    if (zeiger.da) ziele.push(zeiger);
+    if (koerper.aktiv) ziele.push(koerper);
+    buchstaben.forEach((el, i) => {
+      const g = gewicht[i];
+      g.soll = 0;
+      if (ziele.length) {
+        const r = el.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        const reichweite = r.height * 0.75;
+        for (const z of ziele) {
+          const d = Math.hypot(z.x - cx, z.y - cy);
+          g.soll = Math.max(g.soll, Math.max(0, 1 - d / reichweite));
+        }
+      }
+      g.ist += (g.soll - g.ist) * 0.16;
+      if (Math.abs(g.soll - g.ist) > 0.004) unruhe = true; else g.ist = g.soll;
+      el.style.setProperty("--w", Math.round(800 - g.ist * 600));
+      el.style.setProperty("--b", (100 - g.ist * 25).toFixed(1));
+    });
+    return unruhe;
+  }
+
+  /* ---------- Schleife: läuft nur, solange sich etwas bewegt ---------- */
+  let laeuft = false, zuletzt = 0, wachBis = 0;
+  function wecken() {
+    wachBis = performance.now() + 400;
+    if (!laeuft) { laeuft = true; zuletzt = performance.now(); requestAnimationFrame(bild); }
+  }
+  function bild(jetzt) {
+    const dt = Math.min(0.033, (jetzt - zuletzt) / 1000);
+    zuletzt = jetzt;
+    // in zwei Teilschritten rechnen, damit die Feder stabil bleibt
+    punktSchritt(dt / 2); punktSchritt(dt / 2);
+    for (let i = wellen.length - 1; i >= 0; i--) {
+      if ((jetzt - wellen[i].start) / 1000 > WELLE_DAUER) wellen.splice(i, 1);
+    }
+    const unruhe = buchstabenSchritt();
+    zeichnen(jetzt);
+    if (p.unterwegs || wellen.length || unruhe || jetzt < wachBis) requestAnimationFrame(bild);
+    else laeuft = false;
+  }
+
+  /* ---------- Zeiger ---------- */
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch" || ruhig) return;
+    zeiger.x = e.clientX; zeiger.y = e.clientY; zeiger.da = true;
+    wecken();
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => { zeiger.da = false; wecken(); });
+  addEventListener("blur", () => { zeiger.da = false; wecken(); });
+  addEventListener("scroll", () => { if (p.unterwegs || zeiger.da) wecken(); }, { passive: true });
+  addEventListener("resize", () => { groesse(); zeichnen(performance.now()); });
+
+  /* ---------- Linkzeilen: Füllung wächst vom Zeiger aus ---------- */
+  document.querySelectorAll(".weg").forEach((a) => {
+    const setzen = (e) => {
+      const r = a.getBoundingClientRect();
+      a.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      a.style.setProperty("--my", (e.clientY - r.top) + "px");
+    };
+    a.addEventListener("pointerenter", setzen);
+    a.addEventListener("pointermove", setzen);
+  });
+
+  /* ---------- Start ---------- */
+  farbenLesen();
+  themaBeschriften();
+  groesse();
+  zeichnen(performance.now());
+  // Einmal zur Begrüßung: der Punkt fällt an seinen Platz und schlägt eine Welle
+  if (!ruhig) {
+    const los = () => { p.y = -Math.min(innerHeight * 0.6, 520); p.vy = 0; p.unterwegs = true; wecken(); };
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(los, 150));
+  }
+})();
+</script>
+</body>
+</html>
